@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050505;
+  --foreground: #f6d77d;
+  --muted: rgba(255, 255, 255, 0.08);
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-strong: rgba(255, 255, 255, 0.08);
+  --surface-soft: rgba(255, 255, 255, 0.03);
+  --border-color: rgba(255, 215, 125, 0.16);
+  --muted-foreground: #c9b47a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #ffffff;
+    --foreground: #090909;
+    --muted: rgba(15, 23, 42, 0.08);
+    --surface: rgba(247, 251, 255, 0.9);
+    --surface-strong: rgba(236, 248, 255, 0.98);
+    --surface-soft: rgba(224, 247, 255, 0.68);
+    --border-color: rgba(14, 165, 233, 0.16);
+    --muted-foreground: #3f4a59;
+  }
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+html[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #090909;
+  --muted: rgba(15, 23, 42, 0.08);
+  --surface: rgba(247, 251, 255, 0.9);
+  --surface-strong: rgba(236, 248, 255, 0.98);
+  --surface-soft: rgba(224, 247, 255, 0.68);
+  --border-color: rgba(14, 165, 233, 0.16);
+  --muted-foreground: #3f4a59;
+}
+
+html[data-theme="dark"] {
+  --background: #050505;
+  --foreground: #f6d77d;
+  --muted: rgba(255, 255, 255, 0.08);
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-strong: rgba(255, 255, 255, 0.08);
+  --surface-soft: rgba(255, 255, 255, 0.03);
+  --border-color: rgba(255, 215, 125, 0.16);
+  --muted-foreground: #c9b47a;
+}
+
+html {
+  background:
+    radial-gradient(circle at top left, rgba(245, 215, 125, 0.16), transparent 26%),
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.06), transparent 20%),
+    linear-gradient(180deg, rgba(5, 5, 5, 0.98), rgba(0, 0, 0, 1));
+}
+
+html[data-theme="light"] {
+  background:
+    radial-gradient(circle at top left, rgba(14, 165, 233, 0.14), transparent 28%),
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.12), transparent 24%),
+    radial-gradient(circle at bottom left, rgba(250, 204, 21, 0.08), transparent 22%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(240, 249, 255, 1));
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(245, 215, 125, 0.38);
+  color: #111111;
+}
+
+kbd {
+  font-family: var(--font-geist-mono), monospace;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.glow {
+  animation: glow 3s ease-in-out infinite;
+}
